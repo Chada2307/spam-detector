@@ -10,6 +10,10 @@ app = FastAPI()
 model = joblib.load("model.joblib")
 vectorizer = joblib.load("vectorizer.joblib")
 
+@app.get("/")
+def home():
+    return {"message": "detector is running"}
+
 @app.post("/predict")
 def predict(sms: SMS):
 
